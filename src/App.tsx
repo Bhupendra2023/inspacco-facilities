@@ -1,26 +1,20 @@
-import React from 'react';
-import logo from './logo.svg';
-import './App.css';
+"use client"
+import { Header } from "components/layout/header"
+import { FacilityList } from "components/facilities/facility-list"
+import { Providers } from "./Providers"
+import { ToastWrapper } from "./components/toast-wrapper"
 
-function App() {
+export default function Home() {
   return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.tsx</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
-    </div>
-  );
+    <Providers>
+      <ToastWrapper>
+        <div className="min-h-screen bg-background">
+          <Header />
+          <main className="container mx-auto px-4 py-8">
+            <FacilityList />
+          </main>
+        </div>
+      </ToastWrapper>
+    </Providers>
+  )
 }
-
-export default App;
